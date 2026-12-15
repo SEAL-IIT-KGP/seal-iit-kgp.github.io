@@ -1,0 +1,16 @@
+Name,Type,Country,Area,Icon
+Intel,Industry,USA,Microarchitecture Security,⬡
+General Motors,Industry,USA,Automotive Cyber Security,◈
+NTT Labs,Industry,Japan,Cryptanalysis & Security,◉
+Qualcomm,Industry,USA,Mobile Hardware Security,⬟
+Synopsys,Industry,USA,EDA Security Tools,◎
+DRDO / CAIR,Government,India,Defence Electronics,◆
+ISRO,Government,India,Space Systems Security,◇
+"DIT, India",Government,India,Information Security,⬢
+University of Bristol,Academic,UK,Cryptography & Hardware Security,△
+New York University,Academic,USA,Hardware Security,▽
+Télécom Paris,Academic,France,Side-Channel Analysis,○
+KU Leuven,Academic,Belgium,Cryptography,□
+Case Western Reserve Univ.,Academic,USA,Hardware Trojan Detection,◇
+NUS Singapore,Academic,Singapore,PUF Research & IoT Security,⬡
+SRC (Semiconductor Research),Academic,USA,VLSI & Embedded Security,⬟

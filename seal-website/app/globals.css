@@ -1,0 +1,730 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════
+   THEME TOKENS
+   Dark  = silicon at night, terminal glow, circuit board
+   Light = naval blueprint, crisp paper, editorial precision
+═══════════════════════════════════════ */
+
+/* ── Dark mode (default) - silicon at night ── */
+:root,
+html.dark {
+  --bg:         #030711;
+  --bg-2:       #060d1a;
+  --bg-3:       #0a1525;
+  --surface:    rgba(255,255,255,0.030);
+  --surface-2:  rgba(255,255,255,0.055);
+  --border:     rgba(255,255,255,0.07);
+  --border-2:   rgba(255,255,255,0.12);
+  --text:       #f1f5f9;
+  --text-2:     #94a3b8;
+  --text-3:     #3f5068;
+  --electric:   #00e5ff;
+  --electric-2: rgba(0,229,255,0.12);
+  --electric-3: rgba(0,229,255,0.06);
+  --purple:     #8b5cf6;
+  --emerald:    #10b981;
+  --amber:      #f59e0b;
+  --shadow:     rgba(0,0,0,0.5);
+  --card-shadow: none;
+
+  /* Collaborator type tokens */
+  --ctype-ind-bg:   rgba(245,158,11,0.12);
+  --ctype-ind-bdr:  rgba(245,158,11,0.30);
+  --ctype-ind-txt:  #fcd34d;
+  --ctype-ind-dot:  #f59e0b;
+  --ctype-gov-bg:   rgba(239,68,68,0.10);
+  --ctype-gov-bdr:  rgba(239,68,68,0.30);
+  --ctype-gov-txt:  #fca5a5;
+  --ctype-gov-dot:  #ef4444;
+  --ctype-acad-bg:  rgba(0,229,255,0.08);
+  --ctype-acad-bdr: rgba(0,229,255,0.25);
+  --ctype-acad-txt: #67e8f9;
+  --ctype-acad-dot: #00e5ff;
+
+  /* Tool category tokens */
+  --cat-arch-bg:   rgba(239,68,68,0.08);
+  --cat-arch-bdr:  rgba(239,68,68,0.25);
+  --cat-arch-txt:  #fca5a5;
+  --cat-cache-bg:  rgba(245,158,11,0.08);
+  --cat-cache-bdr: rgba(245,158,11,0.25);
+  --cat-cache-txt: #fcd34d;
+  --cat-tro-bg:    rgba(139,92,246,0.08);
+  --cat-tro-bdr:   rgba(139,92,246,0.25);
+  --cat-tro-txt:   #c4b5fd;
+  --cat-cry-bg:    rgba(16,185,129,0.08);
+  --cat-cry-bdr:   rgba(16,185,129,0.25);
+  --cat-cry-txt:   #6ee7b7;
+  --cat-puf-bg:    rgba(0,229,255,0.08);
+  --cat-puf-bdr:   rgba(0,229,255,0.25);
+  --cat-puf-txt:   #67e8f9;
+  --cat-pq-bg:     rgba(59,130,246,0.08);
+  --cat-pq-bdr:    rgba(59,130,246,0.25);
+  --cat-pq-txt:    #93c5fd;
+  --cat-sc-bg:     rgba(249,115,22,0.08);
+  --cat-sc-bdr:    rgba(249,115,22,0.25);
+  --cat-sc-txt:    #fdba74;
+
+  /* Publication type tokens */
+  --pub-journal-bg:   rgba(139,92,246,0.1);
+  --pub-journal-bdr:  rgba(139,92,246,0.3);
+  --pub-journal-txt:  #c4b5fd;
+  --pub-conf-bg:      rgba(16,185,129,0.1);
+  --pub-conf-bdr:     rgba(16,185,129,0.3);
+  --pub-conf-txt:     #6ee7b7;
+}
+
+/* ── Light mode - naval blueprint ── */
+html:not(.dark) {
+  --bg:         #f0f4fa;
+  --bg-2:       #e8eef8;
+  --bg-3:       #dde5f0;
+  --surface:    rgba(255,255,255,0.9);
+  --surface-2:  rgba(255,255,255,0.98);
+  --border:     rgba(10,30,80,0.09);
+  --border-2:   rgba(10,30,80,0.16);
+  --text:       #0d1b2e;
+  --text-2:     #385272;
+  --text-3:     #6a8aaa;
+  --electric:   #1a4fd6;
+  --electric-2: rgba(26,79,214,0.12);
+  --electric-3: rgba(26,79,214,0.06);
+  --purple:     #7c3aed;
+  --emerald:    #047857;
+  --amber:      #b45309;
+  --shadow:     rgba(10,25,60,0.12);
+  --card-shadow: 0 1px 4px rgba(10,25,60,0.08), 0 6px 24px rgba(10,25,60,0.06);
+
+  /* Collaborator type tokens - rich on white */
+  --ctype-ind-bg:   rgba(161,88,0,0.07);
+  --ctype-ind-bdr:  rgba(161,88,0,0.25);
+  --ctype-ind-txt:  #92400e;
+  --ctype-ind-dot:  #d97706;
+  --ctype-gov-bg:   rgba(185,28,28,0.07);
+  --ctype-gov-bdr:  rgba(185,28,28,0.25);
+  --ctype-gov-txt:  #991b1b;
+  --ctype-gov-dot:  #dc2626;
+  --ctype-acad-bg:  rgba(26,79,214,0.07);
+  --ctype-acad-bdr: rgba(26,79,214,0.25);
+  --ctype-acad-txt: #1e3a8a;
+  --ctype-acad-dot: #1a4fd6;
+
+  /* Tool category tokens - rich on white */
+  --cat-arch-bg:   rgba(185,28,28,0.07);
+  --cat-arch-bdr:  rgba(185,28,28,0.25);
+  --cat-arch-txt:  #991b1b;
+  --cat-cache-bg:  rgba(161,88,0,0.07);
+  --cat-cache-bdr: rgba(161,88,0,0.25);
+  --cat-cache-txt: #92400e;
+  --cat-tro-bg:    rgba(109,40,217,0.07);
+  --cat-tro-bdr:   rgba(109,40,217,0.25);
+  --cat-tro-txt:   #5b21b6;
+  --cat-cry-bg:    rgba(4,120,87,0.07);
+  --cat-cry-bdr:   rgba(4,120,87,0.25);
+  --cat-cry-txt:   #047857;
+  --cat-puf-bg:    rgba(26,79,214,0.07);
+  --cat-puf-bdr:   rgba(26,79,214,0.25);
+  --cat-puf-txt:   #1e3a8a;
+  --cat-pq-bg:     rgba(29,78,216,0.07);
+  --cat-pq-bdr:    rgba(29,78,216,0.25);
+  --cat-pq-txt:    #1e40af;
+  --cat-sc-bg:     rgba(194,65,12,0.07);
+  --cat-sc-bdr:    rgba(194,65,12,0.25);
+  --cat-sc-txt:    #9a3412;
+
+  /* Publication type tokens */
+  --pub-journal-bg:   rgba(109,40,217,0.07);
+  --pub-journal-bdr:  rgba(109,40,217,0.25);
+  --pub-journal-txt:  #5b21b6;
+  --pub-conf-bg:      rgba(4,120,87,0.07);
+  --pub-conf-bdr:     rgba(4,120,87,0.25);
+  --pub-conf-txt:     #047857;
+}
+
+/* ═══════════════════════════════════════
+   BASE
+═══════════════════════════════════════ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection { background: var(--electric-2); color: var(--electric); }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--electric-2); border-radius: 2px; }
+
+/* ═══════════════════════════════════════
+   CIRCUIT GRID BACKGROUND
+═══════════════════════════════════════ */
+.circuit-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+.circuit-dots {
+  background-image: radial-gradient(circle, var(--border-2) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html:not(.dark) .circuit-grid {
+  background-image:
+    linear-gradient(rgba(10,30,80,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,30,80,0.05) 1px, transparent 1px);
+}
+html:not(.dark) .circuit-dots {
+  background-image: radial-gradient(circle, rgba(10,30,80,0.08) 1px, transparent 1px);
+}
+
+/* ═══════════════════════════════════════
+   GLASS CARD
+   Dark  = frosted glass on dark substrate
+   Light = crisp white card with shadow
+═══════════════════════════════════════ */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.glass:hover {
+  background: var(--surface-2);
+  border-color: var(--border-2);
+}
+.glass-active {
+  background: var(--electric-3);
+  border-color: var(--electric) !important;
+}
+
+html:not(.dark) .glass {
+  background: #ffffff !important;
+  border-color: rgba(10,30,80,0.09) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 1px 4px rgba(10,25,60,0.07), 0 4px 20px rgba(10,25,60,0.05) !important;
+}
+html:not(.dark) .glass:hover {
+  background: #ffffff !important;
+  border-color: rgba(10,30,80,0.16) !important;
+  box-shadow: 0 2px 8px rgba(10,25,60,0.10), 0 8px 32px rgba(10,25,60,0.07) !important;
+}
+
+/* IC Package card */
+.ic-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.ic-card::before,
+.ic-card::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--electric);
+  border-style: solid;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+/* Inset past the rounded corner radius so the sharp-angle bracket isn't
+   clipped mid-stroke by the card's own rounded overflow. */
+.ic-card::before { top: 3px; left: 3px; border-width: 2px 0 0 2px; }
+.ic-card::after  { bottom: 3px; right: 3px; border-width: 0 2px 2px 0; }
+.ic-card:hover::before,
+.ic-card:hover::after { opacity: 1; }
+
+html:not(.dark) .ic-card {
+  background: #ffffff !important;
+  border-color: rgba(10,30,80,0.09) !important;
+  box-shadow: 0 1px 4px rgba(10,25,60,0.07), 0 4px 16px rgba(10,25,60,0.05) !important;
+}
+
+/* ═══════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════ */
+.display-text {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.mono-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--electric);
+  opacity: 0.65;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--electric) 0%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html:not(.dark) .gradient-text {
+  background: linear-gradient(135deg, #1a4fd6 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--electric);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 20px var(--electric-2);
+  text-decoration: none;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 32px var(--electric-2), 0 0 60px var(--electric-3);
+  transform: translateY(-1px);
+}
+
+html:not(.dark) .btn-primary {
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(26,79,214,0.3), 0 0 0 1px rgba(26,79,214,0.2) !important;
+}
+html:not(.dark) .btn-primary:hover {
+  box-shadow: 0 4px 16px rgba(26,79,214,0.4), 0 0 0 1px rgba(26,79,214,0.3) !important;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--text-2);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--electric); background: var(--electric-3); }
+
+.hero-tools-btn {
+  gap: 0.55rem;
+  min-height: 3.05rem;
+  padding: 0.75rem 1.18rem;
+  border-radius: 9px;
+  border-color: rgba(0, 229, 255, 0.26);
+  color: var(--text-2);
+  background: rgba(2, 6, 15, 0.32);
+}
+.hero-tools-icon {
+  color: var(--electric);
+  filter: drop-shadow(0 0 6px var(--electric-2));
+  flex: 0 0 auto;
+}
+.hero-tools-btn:hover {
+  color: var(--text);
+  border-color: rgba(0, 229, 255, 0.52);
+  background: rgba(0, 229, 255, 0.06);
+  box-shadow: 0 0 22px var(--electric-3);
+}
+.hero-tools-btn:hover .hero-tools-icon {
+  color: #5df4ff;
+}
+
+/* ═══════════════════════════════════════
+   BADGE
+═══════════════════════════════════════ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+/* ═══════════════════════════════════════
+   GLOW LINE DIVIDER
+═══════════════════════════════════════ */
+.glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--electric), transparent);
+  opacity: 0.3;
+}
+
+html:not(.dark) .glow-line {
+  background: linear-gradient(90deg, transparent, var(--electric), transparent);
+  opacity: 0.18;
+}
+
+/* ═══════════════════════════════════════
+   SECTION ANATOMY
+═══════════════════════════════════════ */
+.section-tag, .tag {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--electric);
+  opacity: 0.65;
+  margin-bottom: 1rem;
+}
+.section-head { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: var(--text); }
+
+html:not(.dark) .mono-label,
+html:not(.dark) .section-tag,
+html:not(.dark) .tag { opacity: 0.8; }
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px var(--electric-2); }
+  50%       { box-shadow: 0 0 24px var(--electric-2), 0 0 48px var(--electric-3); }
+}
+@keyframes traceDraw {
+  from { stroke-dashoffset: 400; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes blinkCursor {
+  50% { opacity: 0; }
+}
+@keyframes rotateOrbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes orbitSvg {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes scanDown {
+  0%   { transform: translateY(-100%); opacity: 0.6; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+@keyframes waveformSweep {
+  from { stroke-dashoffset: 620; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes pulseNode {
+  0%, 100% { opacity: 0.45; transform: scale(0.86); }
+  50%      { opacity: 1; transform: scale(1.18); }
+}
+@keyframes cacheLeak {
+  0%, 100% { opacity: 0.25; transform: scaleY(0.55); }
+  35%      { opacity: 1; transform: scaleY(1); }
+  70%      { opacity: 0.55; transform: scaleY(0.72); }
+}
+@keyframes payloadDrift {
+  from { stroke-dashoffset: 120; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes horsePresence {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-5px) rotate(1deg); }
+}
+@keyframes cacheMiss {
+  from { stroke-dashoffset: 110; opacity: 0.15; }
+  45%  { opacity: 0.75; }
+  to   { stroke-dashoffset: 0; opacity: 0.28; }
+}
+@keyframes coreBreathe {
+  0%, 100% { filter: drop-shadow(0 0 14px var(--electric-2)); transform: scale(1); }
+  50%      { filter: drop-shadow(0 0 30px var(--electric-2)); transform: scale(1.015); }
+}
+.animate-fade-up   { animation: fadeUp 0.7s ease-out both; }
+.animate-fade-up-1 { animation: fadeUp 0.7s 0.1s ease-out both; }
+.animate-fade-up-2 { animation: fadeUp 0.7s 0.2s ease-out both; }
+.animate-fade-up-3 { animation: fadeUp 0.7s 0.35s ease-out both; }
+.animate-fade-up-4 { animation: fadeUp 0.7s 0.5s ease-out both; }
+.animate-fade-in   { animation: fadeIn 1s ease-out both; }
+.animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+.animate-trace { stroke-dasharray: 400; animation: traceDraw 2s ease-out both; }
+.cursor-blink::after { content: '_'; animation: blinkCursor 1s step-end infinite; color: var(--electric); }
+
+.security-hero-visual {
+  isolation: isolate;
+}
+.security-logo-core {
+  animation: coreBreathe 4.2s ease-in-out infinite;
+  transform-origin: center;
+}
+.security-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.security-outer-ring {
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.16));
+}
+.security-orbit-slow { animation: orbitSvg 28s linear infinite; }
+.security-orbit-fast { animation: orbitSvg 16s linear infinite reverse; }
+
+.orbit-node {
+  width: 5.8rem;
+  height: 4rem;
+  justify-content: center;
+}
+.orbit-label {
+  position: absolute;
+  left: 50%;
+  width: max-content;
+  max-width: 6rem;
+  transform: translateX(-50%);
+  opacity: 0.72;
+}
+.orbit-node-top .orbit-label {
+  bottom: calc(50% + 1.65rem);
+}
+.orbit-node-bottom .orbit-label {
+  top: calc(50% + 1.65rem);
+}
+.orbit-badge {
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 0.8rem;
+  background: rgba(0, 229, 255, 0.09);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.orbit-badge:hover {
+  border-color: rgba(0, 229, 255, 0.55);
+  box-shadow: 0 0 18px var(--electric-2);
+  transform: scale(1.08);
+}
+.security-trace {
+  stroke-dasharray: 620;
+  animation: waveformSweep 4.8s ease-in-out infinite;
+}
+.security-trace-b {
+  animation-delay: 1.3s;
+  animation-duration: 5.8s;
+}
+.security-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: cacheLeak 2.2s ease-in-out infinite;
+}
+.security-bar-2 { animation-delay: 0.35s; }
+.security-bar-3 { animation-delay: 0.7s; }
+.security-trojan {
+  opacity: 0.82;
+}
+.security-label {
+  fill: var(--electric);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  opacity: 0.62;
+}
+html:not(.dark) .security-trojan {
+  opacity: 0.95;
+}
+html:not(.dark) .security-label {
+  opacity: 0.78;
+}
+
+.scanline::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--electric), transparent);
+  opacity: 0.08;
+  animation: scanDown 6s linear infinite;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════
+   NOISE OVERLAY
+═══════════════════════════════════════ */
+.noise {
+  position: relative;
+}
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════════════════════
+   HEXAGON
+═══════════════════════════════════════ */
+.hex-clip {
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+/* Line-clamp utilities */
+.line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ═══════════════════════════════════════
+   HOVER UTILITIES
+═══════════════════════════════════════ */
+.hover-electric:hover { color: var(--electric) !important; }
+.hover-electric-border:hover { border-color: var(--electric) !important; background: var(--electric-3) !important; }
+.group:hover .group-hover-electric { color: var(--electric); }
+
+/* ═══════════════════════════════════════
+   LIGHT MODE - COMPREHENSIVE OVERRIDES
+   All hardcoded Tailwind dark-mode classes
+   are remapped here so every page looks
+   correct without touching each component.
+═══════════════════════════════════════ */
+
+/* ── Text color remapping ── */
+html:not(.dark) .text-white        { color: var(--text)   !important; }
+html:not(.dark) .text-gray-100     { color: var(--text)   !important; }
+html:not(.dark) .text-gray-200     { color: var(--text)   !important; }
+html:not(.dark) .text-gray-300     { color: var(--text-2) !important; }
+html:not(.dark) .text-gray-400     { color: var(--text-2) !important; }
+html:not(.dark) .text-gray-500     { color: var(--text-2) !important; }
+html:not(.dark) .text-gray-600     { color: var(--text-3) !important; }
+
+/* ── Background remapping ── */
+html:not(.dark) .bg-\[#02060f\]    { background-color: var(--bg)   !important; }
+html:not(.dark) .bg-\[#020a18\]    { background-color: var(--bg-2) !important; }
+html:not(.dark) .bg-white\/5       { background-color: rgba(10,30,80,0.04)  !important; }
+html:not(.dark) .bg-white\/\[0\.04\] { background-color: rgba(10,30,80,0.03) !important; }
+html:not(.dark) .bg-white\/\[0\.01\] { background-color: rgba(10,30,80,0.02) !important; }
+
+/* ── Border remapping ── */
+html:not(.dark) .border-white\/5   { border-color: rgba(10,30,80,0.06) !important; }
+html:not(.dark) .border-white\/10  { border-color: rgba(10,30,80,0.10) !important; }
+
+/* ── Degree / badge Tailwind color classes → dark readable variants ── */
+html:not(.dark) .text-sky-300       { color: #0369a1   !important; }
+html:not(.dark) .bg-sky-500\/5      { background: rgba(3,105,161,0.07) !important; }
+html:not(.dark) .border-sky-500\/30 { border-color: rgba(3,105,161,0.28) !important; }
+
+html:not(.dark) .text-cyan-300       { color: #0e7490   !important; }
+html:not(.dark) .bg-cyan-500\/5      { background: rgba(14,116,144,0.07) !important; }
+html:not(.dark) .border-cyan-500\/30 { border-color: rgba(14,116,144,0.28) !important; }
+
+html:not(.dark) .text-indigo-300       { color: #4338ca   !important; }
+html:not(.dark) .bg-indigo-500\/5      { background: rgba(67,56,202,0.07) !important; }
+html:not(.dark) .border-indigo-500\/30 { border-color: rgba(67,56,202,0.28) !important; }
+
+html:not(.dark) .text-purple-300       { color: #7e22ce   !important; }
+html:not(.dark) .bg-purple-500\/5      { background: rgba(126,34,206,0.07) !important; }
+html:not(.dark) .border-purple-500\/30 { border-color: rgba(126,34,206,0.28) !important; }
+
+html:not(.dark) .text-violet-300       { color: #6d28d9   !important; }
+html:not(.dark) .bg-violet-500\/5      { background: rgba(109,40,217,0.07) !important; }
+html:not(.dark) .border-violet-500\/30 { border-color: rgba(109,40,217,0.28) !important; }
+
+html:not(.dark) .text-emerald-300       { color: #047857   !important; }
+html:not(.dark) .bg-emerald-500\/5      { background: rgba(4,120,87,0.07) !important; }
+html:not(.dark) .border-emerald-500\/30 { border-color: rgba(4,120,87,0.28) !important; }
+
+html:not(.dark) .text-orange-300       { color: #c2410c   !important; }
+html:not(.dark) .bg-orange-500\/5      { background: rgba(194,65,12,0.07) !important; }
+html:not(.dark) .border-orange-500\/30 { border-color: rgba(194,65,12,0.28) !important; }
+
+html:not(.dark) .text-amber-300       { color: #92400e   !important; }
+html:not(.dark) .bg-amber-500\/5      { background: rgba(146,64,14,0.07) !important; }
+html:not(.dark) .border-amber-500\/30 { border-color: rgba(146,64,14,0.28) !important; }
+
+html:not(.dark) .text-pink-300       { color: #be185d   !important; }
+html:not(.dark) .bg-pink-500\/5      { background: rgba(190,24,93,0.07) !important; }
+html:not(.dark) .border-pink-500\/30 { border-color: rgba(190,24,93,0.28) !important; }
+
+html:not(.dark) .text-rose-300       { color: #be123c   !important; }
+
+/* ── electric/50, electric/60, electric/70 uses CSS var so auto-adapts ── */
+
+/* ── Select / input elements ── */
+html:not(.dark) select,
+html:not(.dark) input[type="text"] {
+  background: #ffffff !important;
+  color: var(--text) !important;
+  border-color: rgba(10,30,80,0.14) !important;
+}
+html:not(.dark) input::placeholder { color: var(--text-3) !important; }
+html:not(.dark) select option { background: #ffffff; color: var(--text); }
+
+/* ── Section dividers ── */
+html:not(.dark) .border-t.border-white\/5 {
+  border-top-color: rgba(10,30,80,0.07) !important;
+}
+html:not(.dark) .bg-white\/\[0\.01\] {
+  background-color: rgba(10,30,80,0.02) !important;
+}
+
+/* ── Avatar placeholder in alumni (white bg + border) ── */
+html:not(.dark) .bg-white\/5.border.border-white\/10 {
+  background: rgba(10,30,80,0.05) !important;
+  border-color: rgba(10,30,80,0.12) !important;
+}
+
+/* ── Keep avatar gradient text white ── */
+html:not(.dark) .bg-gradient-to-br.text-white { color: #fff !important; }
+
+/* ── Button: keep text black/white on gradient bg ── */
+html:not(.dark) .btn-primary { color: #ffffff !important; }
+
+/* ── Publications tab button active state ── */
+html:not(.dark) .bg-electric.text-black { color: #ffffff !important; }
+
+/* ── hover:text-electric/white should still work ── */
+html:not(.dark) .hover\:text-electric:hover { color: var(--electric) !important; }
+html:not(.dark) .hover\:text-white:hover    { color: var(--text)     !important; }
+
+/* ── Additional color-400 shades (too light on white) ── */
+html:not(.dark) .text-emerald-400  { color: #047857 !important; }
+html:not(.dark) .text-sky-400      { color: #0369a1 !important; }
+html:not(.dark) .text-cyan-400     { color: #0e7490 !important; }
+html:not(.dark) .text-violet-400   { color: #6d28d9 !important; }
+html:not(.dark) .text-purple-400   { color: #7e22ce !important; }
+html:not(.dark) .text-indigo-400   { color: #4338ca !important; }
+html:not(.dark) .text-orange-400   { color: #c2410c !important; }
+html:not(.dark) .text-amber-400    { color: #92400e !important; }
+html:not(.dark) .text-pink-400     { color: #be185d !important; }
+
+/* ── Geographic flag chips ── */
+html:not(.dark) [style*="--surface-2"] {
+  background: #ffffff !important;
+}

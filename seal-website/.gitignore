@@ -1,0 +1,17 @@
+# dependencies
+/node_modules
+
+# next.js build output
+/.next/
+/out/
+
+# secrets - never commit Google service account credentials
+.env
+.env*.local
+*.service-account.json
+seal-sheets-key.json
+
+# misc
+.DS_Store
+*.log
+npm-debug.log*
