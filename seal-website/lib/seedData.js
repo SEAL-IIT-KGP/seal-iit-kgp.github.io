@@ -1,3 +1,5 @@
+import { withBasePath } from "./basePath";
+
 export const FACULTY = [
   {
     name: "Prof. Debdeep Mukhopadhyay",
@@ -7,7 +9,7 @@ export const FACULTY = [
     email: "debdeep@cse.iitkgp.ac.in",
     profileUrl: "http://cse.iitkgp.ac.in/~debdeep/",
     researchAreas: ["Hardware Security", "Cryptographic Hardware", "Side-Channel Attacks", "PUFs"],
-    photo: "/images/faculty/debdeep-mukhopadhyay.jpg",
+    photo: withBasePath("/images/faculty/debdeep-mukhopadhyay.jpg"),
   },
   {
     name: "Prof. Sarani Bhattacharya",
@@ -17,7 +19,7 @@ export const FACULTY = [
     email: "sarani@cse.iitkgp.ac.in",
     profileUrl: "https://www.iitkgp.ac.in/department/CS/faculty/cs-sarani",
     researchAreas: ["Micro-architectural Security", "Computer Architecture", "Computer Security", "Side-Channel Attacks"],
-    photo: "/images/faculty/sarani-bhattacharya.jpg",
+    photo: withBasePath("/images/faculty/sarani-bhattacharya.jpg"),
   },
 ];
 
