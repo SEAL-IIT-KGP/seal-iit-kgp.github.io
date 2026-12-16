@@ -1,8 +1,9 @@
-// Full-overwrite sync: pulls every work for a given OpenAlex author ID and
-// replaces the Papers tab in the Google Sheet with it. Safe to re-run on a
-// schedule - each run clears the tab first so there's never duplicate or
-// stale rows, but it also means any paper added by hand directly in the
-// sheet will be wiped on the next sync. Patents are a separate tab and are
+// Merge sync: pulls every work for a given OpenAlex author ID and merges it
+// into the Papers tab in the Google Sheet. Any existing row whose title
+// doesn't match an OpenAlex paper (e.g. a student-only paper added by hand,
+// which OpenAlex wouldn't know about since it's keyed off Debdeep's author
+// ID) is kept as-is; rows that do match are replaced with the fresh OpenAlex
+// version. Safe to re-run on a schedule. Patents are a separate tab and are
 // untouched by this script.
 //
 // Usage:
@@ -61,6 +62,13 @@ async function fetchAllWorks(authorId) {
   return works;
 }
 
+function normalizeTitle(title) {
+  return String(title || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 function workToRow(work) {
   const authors = (work.authorships || []).map((a) => a.author?.display_name).filter(Boolean).join(", ");
   const link = work.doi || work.primary_location?.landing_page_url || "";
@@ -86,18 +94,17 @@ async function main() {
   const works = await fetchAllWorks(authorId);
   console.log(`Fetched ${works.length} works total.`);
 
-  const rows = works
+  const openAlexRows = works
     .filter((w) => !EXCLUDED_TYPES.has(w.type) && w.display_name)
-    .map(workToRow)
-    .sort((a, b) => (Number(b.Year) || 0) - (Number(a.Year) || 0));
+    .map(workToRow);
+  const openAlexTitles = new Set(openAlexRows.map((row) => normalizeTitle(row.Title)));
 
-  if (rows.length === 0) {
+  if (openAlexRows.length === 0) {
     console.error("No publishable rows found - aborting without touching the sheet.");
     process.exit(1);
   }
 
   const headers = ["Title", "Authors", "Type", "Venue", "Year", "DateTime", "VenueLink", "Link"];
-  const values = [headers, ...rows.map((row) => headers.map((h) => row[h] ?? ""))];
 
   const auth = new google.auth.JWT({
     email,
@@ -116,6 +123,31 @@ async function main() {
     console.log(`${TAB_NAME}: created tab`);
   }
 
+  // Keep any existing row whose title OpenAlex doesn't know about (e.g. a
+  // student-only paper added by hand) - everything else comes fresh from
+  // OpenAlex, so a paper that WAS added by hand but has since appeared on
+  // OpenAlex gets replaced with the canonical version instead of duplicated.
+  const existing = await sheets.spreadsheets.values.get({ spreadsheetId, range: TAB_NAME });
+  const existingRows = existing.data.values || [];
+  const existingHeaders = (existingRows[0] || headers).map((h) => String(h).trim());
+  const manualRows = existingRows
+    .slice(1)
+    .map((row) => {
+      const obj = {};
+      existingHeaders.forEach((h, i) => (obj[h] = row[i] ?? ""));
+      return obj;
+    })
+    .filter((row) => row.Title && !openAlexTitles.has(normalizeTitle(row.Title)));
+
+  if (manualRows.length > 0) {
+    console.log(`Keeping ${manualRows.length} manually-added row(s) not found on OpenAlex.`);
+  }
+
+  const rows = [...openAlexRows, ...manualRows].sort(
+    (a, b) => (Number(b.Year) || 0) - (Number(a.Year) || 0)
+  );
+  const values = [headers, ...rows.map((row) => headers.map((h) => row[h] ?? ""))];
+
   await sheets.spreadsheets.values.clear({ spreadsheetId, range: TAB_NAME });
   await sheets.spreadsheets.values.update({
     spreadsheetId,
@@ -124,7 +156,9 @@ async function main() {
     requestBody: { values },
   });
 
-  console.log(`${TAB_NAME}: wrote ${rows.length} rows (overwrote previous content).`);
+  console.log(
+    `${TAB_NAME}: wrote ${rows.length} rows (${openAlexRows.length} from OpenAlex + ${manualRows.length} kept manual).`
+  );
 }
 
 main().catch((err) => {

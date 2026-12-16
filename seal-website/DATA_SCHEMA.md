@@ -89,16 +89,17 @@ On the People page, active `PhD`, `Sponsored PhD`, `MS`, `PostDoc`, and
 | `VenueLink` | Link to conference or venue page |
 | `Link` | Paper, DOI, or publication page |
 
-**This tab is auto-synced and fully overwritten weekly** by
-`.github/workflows/sync-openalex.yml` (runs `npm run sync:openalex`,
-see `scripts/sync-openalex.js`), which pulls Debdeep Mukhopadhyay's full
-publication record from the [OpenAlex API](https://openalex.org/) - DBLP
-itself blocks automated/API access via robots.txt and a bot wall, so OpenAlex
-(which ingests DBLP data) is used instead. Any paper added or edited by hand
-directly in this tab will be wiped on the next scheduled run - edit
-`scripts/sync-openalex.js` instead if the mapping needs to change, or remove
-the tab from the workflow if you want to manage it manually again. The
-workflow also triggers a site rebuild afterward so changes go live same-day.
+**This tab is auto-synced weekly** by `.github/workflows/sync-openalex.yml`
+(runs `npm run sync:openalex`, see `scripts/sync-openalex.js`), which pulls
+Debdeep Mukhopadhyay's full publication record from the
+[OpenAlex API](https://openalex.org/) - DBLP itself blocks automated/API
+access via robots.txt and a bot wall, so OpenAlex (which ingests DBLP data)
+is used instead. It's a merge, not a full overwrite: any row whose title
+doesn't match an OpenAlex paper (e.g. a student-only paper OpenAlex wouldn't
+know about, since it's keyed off Debdeep's author ID) is left alone, so
+manually-added papers survive every sync - only rows that DO match get
+replaced with the fresh OpenAlex version. The workflow also triggers a site
+rebuild afterward so changes go live same-day.
 
 ## Patents
 
