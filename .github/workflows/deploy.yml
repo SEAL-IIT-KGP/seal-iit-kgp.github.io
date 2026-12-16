@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Static export has no live server, so sheet edits only show up on a
+    # fresh build - this periodically rebuilds so manual edits to the
+    # Faculty/People/News/Events/Projects/Collaborators/Tools tabs (anything
+    # other than Papers, which already rebuilds via sync-openalex.yml) show
+    # up without someone having to push a commit or trigger it by hand.
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: read
