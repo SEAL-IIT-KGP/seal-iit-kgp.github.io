@@ -18,6 +18,15 @@ const { google } = require("googleapis");
 const TAB_NAME = "Papers";
 const CONTACT_EMAIL = "debdeep@cse.iitkgp.ac.in"; // public lab contact - OpenAlex "polite pool"
 
+// OpenAlex's author disambiguation sometimes merges in works by a different,
+// same-named person (e.g. a much older "Debdeep Mukhopadhyay" in physics).
+// IDs listed here are permanently skipped even though OpenAlex reports them
+// for this author ID - add to this file (not the sheet) whenever another
+// bad match turns up, since the sheet gets overwritten on every sync.
+const EXCLUDED_IDS = new Set(
+  require("./openalex-excluded-ids.json").map((entry) => entry.id)
+);
+
 function requireEnv(name) {
   const value = process.env[name];
   if (!value) {
@@ -95,7 +104,10 @@ async function main() {
   console.log(`Fetched ${works.length} works total.`);
 
   const openAlexRows = works
-    .filter((w) => !EXCLUDED_TYPES.has(w.type) && w.display_name)
+    .filter((w) => {
+      const shortId = (w.id || "").split("/").pop();
+      return !EXCLUDED_TYPES.has(w.type) && w.display_name && !EXCLUDED_IDS.has(shortId);
+    })
     .map(workToRow);
   const openAlexTitles = new Set(openAlexRows.map((row) => normalizeTitle(row.Title)));
 
