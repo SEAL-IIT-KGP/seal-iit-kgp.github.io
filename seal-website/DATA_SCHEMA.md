@@ -89,6 +89,17 @@ On the People page, active `PhD`, `Sponsored PhD`, `MS`, `PostDoc`, and
 | `VenueLink` | Link to conference or venue page |
 | `Link` | Paper, DOI, or publication page |
 
+**This tab is auto-synced and fully overwritten weekly** by
+`.github/workflows/sync-openalex.yml` (runs `npm run sync:openalex`,
+see `scripts/sync-openalex.js`), which pulls Debdeep Mukhopadhyay's full
+publication record from the [OpenAlex API](https://openalex.org/) - DBLP
+itself blocks automated/API access via robots.txt and a bot wall, so OpenAlex
+(which ingests DBLP data) is used instead. Any paper added or edited by hand
+directly in this tab will be wiped on the next scheduled run - edit
+`scripts/sync-openalex.js` instead if the mapping needs to change, or remove
+the tab from the workflow if you want to manage it manually again. The
+workflow also triggers a site rebuild afterward so changes go live same-day.
+
 ## Patents
 
 | Column | Purpose |

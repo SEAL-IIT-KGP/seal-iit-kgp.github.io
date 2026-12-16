@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -H 0.0.0.0",
     "lint": "next lint",
-    "migrate:sheets": "node scripts/migrate-to-sheets.js"
+    "migrate:sheets": "node scripts/migrate-to-sheets.js",
+    "sync:openalex": "node scripts/sync-openalex.js"
   },
   "dependencies": {
     "framer-motion": "^11.0.0",

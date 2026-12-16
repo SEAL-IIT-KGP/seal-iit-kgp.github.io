@@ -1,0 +1,133 @@
+// Full-overwrite sync: pulls every work for a given OpenAlex author ID and
+// replaces the Papers tab in the Google Sheet with it. Safe to re-run on a
+// schedule - each run clears the tab first so there's never duplicate or
+// stale rows, but it also means any paper added by hand directly in the
+// sheet will be wiped on the next sync. Patents are a separate tab and are
+// untouched by this script.
+//
+// Usage:
+//   node scripts/sync-openalex.js
+//
+// Requires GOOGLE_SHEETS_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY
+// (see DATA_SCHEMA.md) and OPENALEX_AUTHOR_ID (e.g. A5078971402).
+
+require("dotenv").config({ path: ".env.local" });
+const { google } = require("googleapis");
+
+const TAB_NAME = "Papers";
+const CONTACT_EMAIL = "debdeep@cse.iitkgp.ac.in"; // public lab contact - OpenAlex "polite pool"
+
+function requireEnv(name) {
+  const value = process.env[name];
+  if (!value) {
+    console.error(`Missing ${name}`);
+    process.exit(1);
+  }
+  return value;
+}
+
+function mapType(work) {
+  const sourceType = work.primary_location?.source?.type;
+  if (work.type === "conference-paper" || work.type === "proceedings-article" || sourceType === "conference") {
+    return "conference";
+  }
+  if (work.type === "book-chapter" || work.type === "book") return "book";
+  if (work.type === "article") return "journal";
+  return "others";
+}
+
+const EXCLUDED_TYPES = new Set(["dataset", "grant", "paratext", "standard", "retraction", "erratum"]);
+
+async function fetchAllWorks(authorId) {
+  // Plain page-number paging (not cursor paging) - cursor paging past page 1
+  // requires an OpenAlex API key, but page paging doesn't for result sets
+  // this small (well under its 10,000-result ceiling).
+  const works = [];
+  let page = 1;
+  while (true) {
+    const url = new URL("https://api.openalex.org/works");
+    url.searchParams.set("filter", `author.id:${authorId}`);
+    url.searchParams.set("per-page", "200");
+    url.searchParams.set("page", String(page));
+    url.searchParams.set("mailto", CONTACT_EMAIL);
+
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`OpenAlex request failed: ${res.status} ${res.statusText}`);
+    const data = await res.json();
+    works.push(...data.results);
+    if (data.results.length < 200) break;
+    page++;
+  }
+  return works;
+}
+
+function workToRow(work) {
+  const authors = (work.authorships || []).map((a) => a.author?.display_name).filter(Boolean).join(", ");
+  const link = work.doi || work.primary_location?.landing_page_url || "";
+  return {
+    Title: work.display_name || "",
+    Authors: authors,
+    Type: mapType(work),
+    Venue: work.primary_location?.source?.display_name || "",
+    Year: work.publication_year || "",
+    DateTime: work.publication_date || "",
+    VenueLink: work.primary_location?.source?.homepage_url || "",
+    Link: link,
+  };
+}
+
+async function main() {
+  const spreadsheetId = requireEnv("GOOGLE_SHEETS_ID");
+  const email = requireEnv("GOOGLE_SERVICE_ACCOUNT_EMAIL");
+  const key = requireEnv("GOOGLE_PRIVATE_KEY").replace(/\\n/g, "\n");
+  const authorId = requireEnv("OPENALEX_AUTHOR_ID");
+
+  console.log(`Fetching works for ${authorId} from OpenAlex...`);
+  const works = await fetchAllWorks(authorId);
+  console.log(`Fetched ${works.length} works total.`);
+
+  const rows = works
+    .filter((w) => !EXCLUDED_TYPES.has(w.type) && w.display_name)
+    .map(workToRow)
+    .sort((a, b) => (Number(b.Year) || 0) - (Number(a.Year) || 0));
+
+  if (rows.length === 0) {
+    console.error("No publishable rows found - aborting without touching the sheet.");
+    process.exit(1);
+  }
+
+  const headers = ["Title", "Authors", "Type", "Venue", "Year", "DateTime", "VenueLink", "Link"];
+  const values = [headers, ...rows.map((row) => headers.map((h) => row[h] ?? ""))];
+
+  const auth = new google.auth.JWT({
+    email,
+    key,
+    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+  });
+  const sheets = google.sheets({ version: "v4", auth });
+
+  const meta = await sheets.spreadsheets.get({ spreadsheetId });
+  const existingTitles = new Set(meta.data.sheets.map((s) => s.properties.title));
+  if (!existingTitles.has(TAB_NAME)) {
+    await sheets.spreadsheets.batchUpdate({
+      spreadsheetId,
+      requestBody: { requests: [{ addSheet: { properties: { title: TAB_NAME } } }] },
+    });
+    console.log(`${TAB_NAME}: created tab`);
+  }
+
+  await sheets.spreadsheets.values.clear({ spreadsheetId, range: TAB_NAME });
+  await sheets.spreadsheets.values.update({
+    spreadsheetId,
+    range: `${TAB_NAME}!A1`,
+    valueInputOption: "RAW",
+    requestBody: { values },
+  });
+
+  console.log(`${TAB_NAME}: wrote ${rows.length} rows (overwrote previous content).`);
+}
+
+main().catch((err) => {
+  console.error(err.message || err);
+  process.exit(1);
+});

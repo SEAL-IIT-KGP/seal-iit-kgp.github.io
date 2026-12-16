@@ -1,0 +1,43 @@
+name: Sync papers from OpenAlex
+
+on:
+  schedule:
+    # Every Monday 03:00 UTC. The Papers sheet tab is fully overwritten each
+    # run, so this only matters if Debdeep's OpenAlex record changed.
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # needed to trigger the deploy workflow afterward
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: seal-website
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: seal-website/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Papers sheet from OpenAlex
+        env:
+          GOOGLE_SHEETS_ID: ${{ secrets.GOOGLE_SHEETS_ID }}
+          GOOGLE_SERVICE_ACCOUNT_EMAIL: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_EMAIL }}
+          GOOGLE_PRIVATE_KEY: ${{ secrets.GOOGLE_PRIVATE_KEY }}
+          OPENALEX_AUTHOR_ID: A5078971402
+        run: npm run sync:openalex
+
+      - name: Trigger site rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo ${{ github.repository }}
