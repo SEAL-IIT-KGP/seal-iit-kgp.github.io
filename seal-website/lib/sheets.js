@@ -78,8 +78,7 @@ async function fetchSheetLive(sheetName) {
       range: `${sheetName}!A1:Z1000`,
     });
     return rowsToObjects(res.data.values);
-  } catch (err) {
-    console.error(`[sheets] fetchSheetLive(${sheetName}) failed:`, err?.message || err);
+  } catch {
     return null;
   }
 }
@@ -97,8 +96,7 @@ async function fetchSheetsLive(sheetNames) {
       result.set(sheetNames[index], rowsToObjects(valueRange.values));
     });
     return result;
-  } catch (err) {
-    console.error(`[sheets] fetchSheetsLive failed:`, err?.message || err);
+  } catch {
     return null;
   }
 }
