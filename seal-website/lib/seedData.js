@@ -30,6 +30,7 @@ export const LAB_COORDINATOR = {
   name: "Joydeep Chowdhury",
   title: "Lab In-Charge",
   blurb: "SEAL's uptime is Joydeep Da's full-time job.",
+  photo: withBasePath("/images/faculty/joydeep-chowdhury.jpg"),
 };
 
 export const CURRENT_STUDENTS = [

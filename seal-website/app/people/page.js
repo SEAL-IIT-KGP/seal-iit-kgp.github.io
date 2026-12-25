@@ -175,9 +175,17 @@ export default async function PeoplePage() {
           <div className="flex-1 glow-line" />
         </div>
         <div className="glass rounded-2xl p-8 flex gap-6 items-center max-w-2xl">
-          <div className={`w-24 h-24 rounded-2xl bg-gradient-to-br ${AVATAR_GRADIENTS[0]} flex items-center justify-center text-white text-3xl font-black shrink-0`}>
-            {initials(LAB_COORDINATOR.name)}
-          </div>
+          {LAB_COORDINATOR.photo ? (
+            <img
+              src={LAB_COORDINATOR.photo}
+              alt={LAB_COORDINATOR.name}
+              className="w-24 h-24 rounded-2xl object-cover border border-white/10 shrink-0"
+            />
+          ) : (
+            <div className={`w-24 h-24 rounded-2xl bg-gradient-to-br ${AVATAR_GRADIENTS[0]} flex items-center justify-center text-white text-3xl font-black shrink-0`}>
+              {initials(LAB_COORDINATOR.name)}
+            </div>
+          )}
           <div className="flex-1 min-w-0">
             <div className="font-mono text-[10px] text-electric/50 uppercase tracking-widest mb-1.5">
               {LAB_COORDINATOR.title} · SEAL, IIT KGP
