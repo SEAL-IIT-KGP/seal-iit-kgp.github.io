@@ -23,6 +23,15 @@ export const FACULTY = [
   },
 ];
 
+// Not a sheet-backed section - this is a single, hand-maintained entry for
+// the lab's own coordinator, rendered in its own section on the People page
+// right after Faculty.
+export const LAB_COORDINATOR = {
+  name: "Joydeep Chowdhury",
+  title: "Lab In-Charge",
+  blurb: "SEAL's uptime is Joydeep Da's full-time job.",
+};
+
 export const CURRENT_STUDENTS = [
   { name: "Balija V. Sreekanth", degree: "PhD", researchArea: "VLSI Design for Hardware Security" },
   { name: "Rijoy Mukherjee", degree: "PhD", researchArea: "Hardware Security" },

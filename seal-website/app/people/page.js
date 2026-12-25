@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { FACULTY, CURRENT_STUDENTS, ALUMNI } from '../../lib/seedData';
+import { FACULTY, CURRENT_STUDENTS, ALUMNI, LAB_COORDINATOR } from '../../lib/seedData';
 import { fetchSheet, getField, splitField, normalizeUrl } from '../../lib/sheets';
 import { localFacultyPhoto } from '../../lib/facultyPhotos';
 
@@ -165,6 +165,30 @@ export default async function PeoplePage() {
               <ArrowUpRight className="w-5 h-5 text-gray-600 group-hover:text-electric transition-colors shrink-0" />
             </a>
           ))}
+        </div>
+      </section>
+
+      {/* ── LAB ADMINISTRATION ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+        <div className="flex items-center gap-4 mb-8">
+          <span className="font-mono text-xs text-electric/60 uppercase tracking-widest">Lab Administration</span>
+          <div className="flex-1 glow-line" />
+        </div>
+        <div className="glass rounded-2xl p-8 flex gap-6 items-center max-w-2xl">
+          <div className={`w-24 h-24 rounded-2xl bg-gradient-to-br ${AVATAR_GRADIENTS[0]} flex items-center justify-center text-white text-3xl font-black shrink-0`}>
+            {initials(LAB_COORDINATOR.name)}
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="font-mono text-[10px] text-electric/50 uppercase tracking-widest mb-1.5">
+              {LAB_COORDINATOR.title} · SEAL, IIT KGP
+            </div>
+            <h2 className="text-white font-bold text-xl leading-tight mb-2">
+              {LAB_COORDINATOR.name}
+            </h2>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              {LAB_COORDINATOR.blurb}
+            </p>
+          </div>
         </div>
       </section>
 
